@@ -1,0 +1,6 @@
+{
+  "name": "EcoWay",
+  "description": "A sustainable navigation app that prioritizes low-emission routes and eco-friendly locations.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

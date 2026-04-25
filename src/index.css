@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #377214;
+  --color-primary-dim: #2b6504;
+  --color-primary-container: #b9fe8f;
+  
+  --color-secondary: #566c00;
+  --color-secondary-dim: #4c5f00;
+  --color-secondary-container: #cfef6c;
+  
+  --color-tertiary: #656900;
+  
+  --color-background: #fbffe2;
+  --color-surface: #fbffe2;
+  --color-surface-dim: #d7eb96;
+  --color-surface-bright: #fbffe2;
+  
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f4ffc9;
+  --color-surface-container: #eafbb2;
+  --color-surface-container-high: #e4f6a9;
+  --color-surface-container-highest: #ddf19f;
+  
+  --color-on-surface: #313c0f;
+  --color-on-surface-variant: #5d6938;
+  --color-outline: #798651;
+  --color-outline-variant: #b2bf85;
+  
+  --color-error: #be2d06;
+  --color-error-container: #f95630;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
