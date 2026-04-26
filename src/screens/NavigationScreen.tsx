@@ -308,7 +308,13 @@ export default function NavigationScreen({ navigateTo, isNavigating, setIsNaviga
                     <div className="w-full h-full bg-[#2d4a22] rounded-full border border-white/10" />
                   </motion.div>
                   <input 
-                    autoFocus
+                    ref={input => {
+                      if (input && document.activeElement !== input) {
+                        // Delay focus to prevent mobile keyboard from popping up *during* 
+                        // the layoutId animation and breaking the viewport bounds
+                        setTimeout(() => input.focus(), 400);
+                      }
+                    }}
                     type="text"
                     value={searchQuery}
                     onChange={(e) => {

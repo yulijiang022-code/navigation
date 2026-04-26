@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ScreenId } from './types.ts';
 import NavigationScreen from './screens/NavigationScreen.tsx';
@@ -67,8 +67,27 @@ export default function App() {
   // Only show bottom nav on main screens
   const showBottomNav = ['navigation', 'saved-places', 'settings'].includes(currentScreen);
 
+  const [viewportHeight, setViewportHeight] = useState('100vh');
+
+  useEffect(() => {
+    // Lock viewport height on mount to prevent Android WebView layout thrashing 
+    // when the virtual keyboard pops up and shrinks the viewport, breaking framer-motion layoutIds.
+    if (typeof window !== 'undefined') {
+      setViewportHeight(`${window.innerHeight}px`);
+      
+      const handleResize = () => {
+        // Only update if layout significantly changes (like rotation), ignore small keyboard resizes
+        if (Math.abs(window.innerHeight - parseInt(viewportHeight)) > 300) {
+           setViewportHeight(`${window.innerHeight}px`);
+        }
+      };
+      // For mobile responsiveness we don't strictly bind to resize, but keeping it locked is safest for APKs
+      // on mobile phones unless they rotate. We will just set it once on load for stability.
+    }
+  }, []);
+
   return (
-    <div id="app-container" className="relative w-full h-screen overflow-hidden bg-background">
+    <div id="app-container" className="relative w-full overflow-hidden bg-background" style={{ height: viewportHeight }}>
       <AnimatePresence mode="popLayout" custom={direction} initial={false}>
         <motion.div
           key={currentScreen}
